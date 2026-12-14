@@ -3,420 +3,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AquaCycle | Owner Portal</title>
-
+<title>AquaCycle | Owner Control Center</title>
 <style>
 :root {
-  --bg: #071522;
-  --panel: #102638;
-  --panel2: #153247;
-  --teal: #16c6b2;
-  --blue: #2997e8;
-  --white: #f4fbff;
-  --muted: #9bb2c2;
-  --border: #244458;
+  --bg:#071522; --side:#0b1d2b; --panel:#102638;
+  --panel2:#153247; --teal:#16c6b2; --blue:#2997e8;
+  --white:#f4fbff; --muted:#9bb2c2; --border:#244458;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-}
-button, input { font: inherit; }
-button { cursor: pointer; }
-
-.login-screen {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: radial-gradient(circle at top, #16445b, #071522 65%);
-}
-.login-card {
-  width: 100%;
-  max-width: 390px;
-  background: var(--panel);
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  text-align: center;
-}
-.logo {
-  width: 65px;
-  height: 65px;
-  border-radius: 20px;
-  margin: 0 auto 14px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, var(--teal), var(--blue));
-  font-size: 32px;
-}
-.brand { font-size: 29px; font-weight: 800; }
-.brand span { color: var(--teal); }
-.subtitle { color: var(--muted); font-size: 13px; margin-top: 7px; }
-.login-card input {
-  width: 100%;
-  padding: 14px;
-  margin-top: 14px;
-  background: #091b29;
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 10px;
-  outline: none;
-}
-.primary {
-  width: 100%;
-  padding: 14px;
-  margin-top: 18px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--teal);
-  color: #04221f;
-  font-weight: bold;
-}
-.small-note { font-size: 11px; color: var(--muted); margin-top: 18px; }
-#error { color: #ff8f8f; font-size: 13px; margin-top: 10px; }
-
-#app { display: none; }
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 5%;
-  border-bottom: 1px solid var(--border);
-  background: #0b1d2b;
-  gap: 15px;
-}
-.header-brand { font-size: 22px; font-weight: bold; }
-.header-brand span { color: var(--teal); }
-.header-right { display: flex; align-items: center; gap: 12px; }
-.online { color: var(--teal); font-size: 12px; }
-.logout {
-  border: 1px solid var(--border);
-  color: white;
-  background: var(--panel);
-  padding: 9px 13px;
-  border-radius: 8px;
-}
-.container { max-width: 1150px; margin: auto; padding: 28px 20px; }
-.welcome { margin-bottom: 24px; }
-.welcome h1 { margin: 0 0 8px; font-size: 27px; }
-.welcome p { margin: 0; color: var(--muted); }
-.nav {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
-}
-.nav button {
-  background: var(--panel);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 11px 15px;
-}
-.nav button.active { background: var(--teal); color: #04221f; border-color: var(--teal); }
-.section { display: none; }
-.section.active { display: block; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 21px;
-}
-.card-label { color: var(--muted); font-size: 13px; }
-.value { font-size: 32px; font-weight: bold; margin: 17px 0 7px; }
-.unit { font-size: 14px; color: var(--muted); }
-.card-foot { color: var(--muted); font-size: 12px; }
-.status { color: var(--teal); font-weight: bold; }
-.warning { color: #ffb45e; }
-.section-title { font-size: 20px; margin: 25px 0 15px; }
-.info {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 14px;
-  line-height: 1.7;
-}
-.info h3 { margin-top: 0; color: var(--teal); }
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 30px 15px;
-}
-@media(max-width:600px) {
-  header { padding: 15px; }
-  .header-brand { font-size: 18px; }
-  .online { display: none; }
-  .container { padding: 22px 14px; }
-  .welcome h1 { font-size: 23px; }
-  .value { font-size: 29px; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.login-screen{min-height:100vh;display:grid;place-items:center;
+padding:20px;background:radial-gradient(circle at top,#16445b,#071522 65%)}
+.login-card{width:100%;max-width:390px;background:var(--panel);
+padding:32px;border:1px solid var(--border);border-radius:20px;text-align:center}
+.logo{width:68px;height:68px;border-radius:20px;margin:auto auto 15px;
+display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--blue));
+font-size:34px}
+.brand{font-size:29px;font-weight:800}
+.brand span{color:var(--teal)}
+.muted{color:var(--muted)}
+.login-card input{width:100%;padding:14px;margin-top:14px;
+background:#091b29;border:1px solid var(--border);color:white;border-radius:10px}
+.primary{width:100%;padding:14px;margin-top:18px;border:0;border-radius:10px;
+background:var(--teal);color:#04221f;font-weight:bold}
+#loginError{color:#ff8f8f;font-size:13px;margin-top:10px}
+#app{display:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;
+background:var(--side);border-right:1px solid var(--border);
+padding:23px 15px;overflow-y:auto}
+.side-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 25px}
+.side-logo{width:42px;height:42px;border-radius:13px;display:grid;
+place-items:center;background:linear-gradient(135deg,var(--teal),var(--blue));font-size:23px}
+.side-brand strong{font-size:20px}
+.side-brand strong span{color:var(--teal)}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#718b9d;
+padding:15px 10px 8px}
+.nav button{width:100%;text-align:left;padding:12px 13px;margin:3px 0;
+border:0;border-radius:9px;background:transparent;color:var(--muted);
+font-size:14px}
+.nav button:hover,.nav button.active{background:#173b4b;color:var(--teal)}
+.main{margin-left:245px;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;
+padding:0 30px;background:#0b1d2b;border-bottom:1px solid var(--border)}
+.header-right{display:flex;align-items:center;gap:14px}
+.header-right span{font-size:12px;color:var(--muted)}
+.logout{border:1px solid var(--border);color:white;background:var(--panel);
+padding:9px 13px;border-radius:8px}
+.container{max-width:1250px;margin:auto;padding:30px}
+.welcome{display:flex;justify-content:space-between;align-items:center;
+gap:15px;margin-bottom:25px}
+.welcome h1{font-size:26px;margin:0 0 8px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
+.section{display:none}
+.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:21px}
+.card-label{font-size:13px;color:var(--muted)}
+.value{font-size:31px;font-weight:bold;margin:17px 0 7px}
+.unit{font-size:13px;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);margin-top:12px}
+.green{color:var(--teal)}
+.orange{color:#ffbd68}
+.red{color:#ff8585}
+.section-title{font-size:19px;margin:25px 0 15px}
+.info{background:var(--panel);border:1px solid var(--border);
+padding:20px;border-radius:14px;margin-bottom:14px;line-height:1.7}
+.info h3{margin-top:0;color:var(--teal)}
+.tag{display:inline-block;background:#183b4b;color:var(--teal);
+padding:5px 9px;border-radius:20px;font-size:11px}
+.progress{height:12px;background:#263e4e;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:var(--teal)}
+.page-head{margin-bottom:22px}
+.page-head h2{margin:0 0 7px}
+.page-head p{color:var(--muted);margin:0;font-size:13px}
+.mobile-menu{display:none;background:none;border:0;color:white;font-size:22px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
+@media(max-width:800px){
+ .sidebar{width:0;padding:0;overflow:hidden;z-index:5;transition:width .2s}
+ .sidebar.open{width:245px;padding:20px 15px}
+ .main{margin-left:0}
+ .mobile-menu{display:block}
+ header{padding:0 15px}
+ .container{padding:22px 15px}
+ .welcome h1{font-size:22px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN PAGE -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="logo">🌊</div>
     <div class="brand">Aqua<span>Cycle</span></div>
-    <div class="subtitle">SMART FLOATING WASTE COLLECTOR</div>
-    <h3 style="margin-top:30px">Owner Login</h3>
-    <input id="username" placeholder="Username" autocomplete="username">
-    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-    <button class="primary" onclick="login()">Login to Portal</button>
-    <div id="error"></div>
-    <div class="small-note">DEMO LOGIN — temporary interface only, not secure authentication.</div>
+    <p class="muted">SMART FLOATING WASTE COLLECTOR</p>
+    <h3 style="margin-top:28px">Owner Login</h3>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button class="primary" onclick="login()">Login to Dashboard</button>
+    <div id="loginError"></div>
+    <p class="muted" style="font-size:10px;margin-top:17px">
+      Demo access screen only. Secure authentication must be configured before private use.
+    </p>
   </div>
 </div>
 
-<!-- OWNER DASHBOARD -->
+<!-- SIDEBAR -->
 <div id="app">
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand">
+    <div class="side-logo">🌊</div>
+    <strong>Aqua<span>Cycle</span></strong>
+  </div>
+  <div class="nav">
+    <div class="nav-label">MAIN MENU</div>
+    <button class="active" onclick="showPage('home',this)">⌂ &nbsp; Home</button>
+    <button onclick="showPage('monitoring',this)">◉ &nbsp; Monitoring</button>
+    <button onclick="showPage('weather',this)">☁ &nbsp; Weather</button>
+    <button onclick="showPage('alerts',this)">♢ &nbsp; Alerts</button>
+    <div class="nav-label">SYSTEM</div>
+    <button onclick="showPage('health',this)">▣ &nbsp; Device Health</button>
+    <button onclick="showPage('boat',this)">⌁ &nbsp; Boat Management</button>
+    <div class="nav-label">INFORMATION</div>
+    <button onclick="showPage('manual',this)">▤ &nbsp; User Manual</button>
+    <button onclick="showPage('settings',this)">⚙ &nbsp; Settings</button>
+  </div>
+</aside>
+
+<div class="main">
 <header>
-  <div class="header-brand">🌊 Aqua<span>Cycle</span></div>
   <div class="header-right">
-    <span class="online" id="connection">Checking connection...</span>
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <strong id="pageTitle">Home</strong>
+  </div>
+  <div class="header-right">
+    <span>OWNER PORTAL</span>
     <button class="logout" onclick="logout()">Logout</button>
   </div>
 </header>
 
 <div class="container">
+
+<!-- HOME -->
+<section class="section active" id="home">
   <div class="welcome">
-    <h1>Owner Control Center</h1>
-    <p>Monitor your AquaCycle system from anywhere.</p>
+    <div>
+      <h1>Welcome to AquaCycle</h1>
+      <p>Your environmental monitoring and boat management center.</p>
+    </div>
+    <span class="tag">PROTOTYPE</span>
   </div>
 
-  <div class="nav">
-    <button class="active" onclick="showSection('overview',this)">Overview</button>
-    <button onclick="showSection('alerts',this)">Alerts</button>
-    <button onclick="showSection('manual',this)">User Manual</button>
-    <button onclick="showSection('future',this)">Future Features</button>
+  <h2 class="section-title">System Overview</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">🌊 Water Distance</div>
+      <div class="value" id="homeWater">--</div>
+      <div class="unit">Centimetres (cm)</div>
+      <div class="foot">Live sensor reading</div>
+    </div>
+    <div class="card">
+      <div class="card-label">🗑️ Bin Distance</div>
+      <div class="value" id="homeBin">--</div>
+      <div class="unit">Centimetres (cm)</div>
+      <div class="foot">Live sensor reading</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Bin Status</div>
+      <div class="value green" id="homeStatus">--</div>
+      <div class="foot">Waste collection status</div>
+    </div>
+    <div class="card">
+      <div class="card-label">ESP32 Connection</div>
+      <div class="value orange" id="homeDevice">VERIFYING</div>
+      <div class="foot">Heartbeat verification pending</div>
+    </div>
   </div>
 
-  <!-- OVERVIEW -->
-  <section class="section active" id="overview">
-    <h2 class="section-title">Live Sensor Monitoring</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="card-label">🌊 Water Distance</div>
-        <div class="value" id="water">--</div>
-        <div class="unit">Centimetres (cm)</div>
-        <div class="card-foot">Water sensor reading</div>
-      </div>
+  <h2 class="section-title">Quick Information</h2>
+  <div class="grid">
+    <div class="info">
+      <h3>Bin Occupancy</h3>
+      <div class="value" id="homeOccupancy">--%</div>
+      <div class="progress"><span id="homeProgress"></span></div>
+      <p class="muted">Requires empty and full bin distance calibration.</p>
+    </div>
+    <div class="info">
+      <h3>Weather</h3>
+      <p>Weather service not connected yet.</p>
+      <span class="tag">Setup required</span>
+    </div>
+    <div class="info">
+      <h3>Latest Update</h3>
+      <p id="lastUpdated">Waiting for sensor data...</p>
+      <span class="tag">Live dashboard</span>
+    </div>
+  </div>
+</section>
 
-      <div class="card">
-        <div class="card-label">🗑️ Bin Distance</div>
-        <div class="value" id="bin">--</div>
-        <div class="unit">Centimetres (cm)</div>
-        <div class="card-foot">Waste bin sensor reading</div>
-      </div>
+<!-- MONITORING -->
+<section class="section" id="monitoring">
+  <div class="page-head">
+    <h2>Sensor Monitoring</h2>
+    <p>Monitor the live measurements received from AquaCycle.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">Water Distance</div>
+      <div class="value" id="monitorWater">--</div>
+      <div class="unit">cm</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Bin Distance</div>
+      <div class="value" id="monitorBin">--</div>
+      <div class="unit">cm</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Bin Status</div>
+      <div class="value green" id="monitorStatus">--</div>
+    </div>
+  </div>
+  <h2 class="section-title">Sensor History</h2>
+  <div class="info">
+    <h3>Historical Graphs</h3>
+    <p>Daily and weekly sensor graphs will be available after historical data storage is added.</p>
+    <span class="tag">Coming Soon</span>
+  </div>
+</section>
 
-      <div class="card">
-        <div class="card-label">Bin Status</div>
-        <div class="value status" id="binStatus">--</div>
-        <div class="card-foot">Waste collection status</div>
-      </div>
+<!-- WEATHER -->
+<section class="section" id="weather">
+  <div class="page-head">
+    <h2>Weather Intelligence</h2>
+    <p>Weather information for planning AquaCycle operations.</p>
+  </div>
+  <div class="grid">
+    <div class="info"><h3>☀ Current Weather</h3><p>Live temperature and weather conditions.</p><span class="tag">Setup required</span></div>
+    <div class="info"><h3>🌧 Rain Forecast</h3><p>Rain probability and expected rainfall.</p><span class="tag">Setup required</span></div>
+    <div class="info"><h3>💨 Wind Conditions</h3><p>Wind speed and direction.</p><span class="tag">Setup required</span></div>
+    <div class="info"><h3>📅 7-Day Forecast</h3><p>Upcoming weather predictions.</p><span class="tag">Setup required</span></div>
+  </div>
+  <div class="info">
+    <h3>Weather Safety</h3>
+    <p>Severe weather warnings can help the owner decide when not to operate the boat. Forecasts must be connected to a weather service.</p>
+  </div>
+</section>
 
-      <div class="card">
-        <div class="card-label">ESP32 Connection</div>
-        <div class="value status" id="deviceStatus">--</div>
-        <div class="card-foot">Cloud connection status</div>
-      </div>
-    </div>
+<!-- ALERTS -->
+<section class="section" id="alerts">
+  <div class="page-head">
+    <h2>Alerts & Notifications</h2>
+    <p>Important system and waste collection alerts.</p>
+  </div>
+  <div class="info">
+    <h3>Bin Alert</h3>
+    <p id="binAlert">Waiting for bin sensor data...</p>
+  </div>
+  <div class="info">
+    <h3>Device Connection Alert</h3>
+    <p id="deviceAlert">Actual ESP32 heartbeat detection is not configured yet.</p>
+  </div>
+  <div class="info">
+    <h3>Weather Alerts</h3>
+    <p>Heavy rain, strong wind and thunderstorm alerts can be added with the weather service.</p>
+  </div>
+</section>
 
-    <h2 class="section-title">System Information</h2>
-    <div class="info">
-      <b>Last Updated:</b> <span id="updated">Waiting for data...</span><br>
-      <b>System:</b> AquaCycle ESP32 Monitoring<br>
-      <b>Dashboard:</b> Live monitoring
+<!-- DEVICE HEALTH -->
+<section class="section" id="health">
+  <div class="page-head">
+    <h2>Device Health</h2>
+    <p>Hardware and communication status.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">ESP32 Status</div>
+      <div class="value orange" id="healthDevice">VERIFYING</div>
+      <div class="foot">True status requires heartbeat setup.</div>
     </div>
-  </section>
+    <div class="card">
+      <div class="card-label">Cloud Service</div>
+      <div class="value" id="cloudStatus">--</div>
+      <div class="foot">Website data service response</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Battery Status</div>
+      <div class="value orange">Not available</div>
+      <div class="foot">Requires voltage measurement hardware.</div>
+    </div>
+  </div>
+  <div class="info">
+    <h3>Maintenance</h3>
+    <p>Inspect sensor connections, waterproofing, power supply and wiring regularly.</p>
+  </div>
+</section>
 
-  <!-- ALERTS -->
-  <section class="section" id="alerts">
-    <h2 class="section-title">Alerts & Notifications</h2>
-    <div class="info">
-      <h3>Bin Status Alert</h3>
-      <p id="alertMessage">Waiting for sensor data...</p>
-    </div>
-    <div class="info">
-      <h3>Device Connection</h3>
-      <p id="connectionMessage">Checking ESP32 connection...</p>
-    </div>
-  </section>
+<!-- BOAT -->
+<section class="section" id="boat">
+  <div class="page-head">
+    <h2>Boat Management</h2>
+    <p>Future navigation and remote operation features.</p>
+  </div>
+  <div class="grid">
+    <div class="info"><h3>📍 GPS Tracking</h3><p>View the boat's location on a map.</p><span class="tag">Coming Soon</span></div>
+    <div class="info"><h3>🕹 Remote Control</h3><p>Control the boat's movement.</p><span class="tag">Coming Soon</span></div>
+    <div class="info"><h3>🛡 Geofence</h3><p>Set a safe operating boundary.</p><span class="tag">Coming Soon</span></div>
+    <div class="info"><h3>⌂ Return to Dock</h3><p>Automatic return and docking assistance.</p><span class="tag">Coming Soon</span></div>
+  </div>
+  <div class="info">
+    <h3>Safety</h3>
+    <p>Remote movement controls will only be enabled after motors, motor driver, navigation and emergency-stop systems are tested.</p>
+  </div>
+</section>
 
-  <!-- MANUAL -->
-  <section class="section" id="manual">
-    <h2 class="section-title">AquaCycle User Manual</h2>
-    <div class="info">
-      <h3>1. Logging In</h3>
-      Open the owner portal and enter your authorized login details.
-    </div>
-    <div class="info">
-      <h3>2. Water Distance</h3>
-      Displays the distance measured by the water sensor in centimetres.
-    </div>
-    <div class="info">
-      <h3>3. Bin Distance</h3>
-      Displays the distance between the bin sensor and the waste surface.
-    </div>
-    <div class="info">
-      <h3>4. Bin Status</h3>
-      NORMAL means the bin is not full. FULL means the sensor has detected that the bin has reached its configured full condition.
-    </div>
-    <div class="info">
-      <h3>5. ESP32 Connection</h3>
-      ONLINE means the dashboard is receiving a successful response from the monitoring service. OFFLINE means it cannot currently obtain valid data.
-    </div>
-    <div class="info">
-      <h3>6. Troubleshooting</h3>
-      If readings do not update, check the ESP32 power, Wi-Fi connection and sensor connections. Refresh the website after checking.
-    </div>
-  </section>
+<!-- MANUAL -->
+<section class="section" id="manual">
+  <div class="page-head">
+    <h2>User Manual</h2>
+    <p>Instructions for using the AquaCycle Owner Portal.</p>
+  </div>
+  <div class="info"><h3>1. Login</h3><p>Open the owner portal and sign in using authorized account credentials.</p></div>
+  <div class="info"><h3>2. Water Distance</h3><p>Displays the distance measured by the water-facing ultrasonic sensor. It is not by itself a river flood-level measurement.</p></div>
+  <div class="info"><h3>3. Bin Distance</h3><p>Displays the distance between the bin sensor and the waste surface.</p></div>
+  <div class="info"><h3>4. Bin Status</h3><p>NORMAL means the bin is not full. FULL means the configured full condition has been detected.</p></div>
+  <div class="info"><h3>5. ESP32 Connection</h3><p>The true device status will be shown after heartbeat monitoring is configured.</p></div>
+  <div class="info"><h3>6. Weather</h3><p>Weather forecasts can help the owner assess conditions before operating the boat. They do not replace local safety checks.</p></div>
+</section>
 
-  <!-- FUTURE FEATURES -->
-  <section class="section" id="future">
-    <h2 class="section-title">Future Development</h2>
-    <div class="grid">
-      <div class="info">
-        <h3>📍 GPS Tracking</h3>
-        <p>Boat location monitoring.</p>
-        <span class="warning">Coming Soon</span>
-      </div>
-      <div class="info">
-        <h3>🕹️ Boat Control</h3>
-        <p>Remote boat operation.</p>
-        <span class="warning">Coming Soon</span>
-      </div>
-      <div class="info">
-        <h3>🛡️ Geofence</h3>
-        <p>Operating boundary and return-to-dock functions.</p>
-        <span class="warning">Coming Soon</span>
-      </div>
-      <div class="info">
-        <h3>📊 Collection History</h3>
-        <p>Waste collection records and historical sensor graphs.</p>
-        <span class="warning">Coming Soon</span>
-      </div>
-    </div>
-  </section>
+<!-- SETTINGS -->
+<section class="section" id="settings">
+  <div class="page-head">
+    <h2>Settings</h2>
+    <p>Owner portal information and configuration.</p>
+  </div>
+  <div class="info">
+    <h3>Project Information</h3>
+    <p><b>Project:</b> AquaCycle</p>
+    <p><b>System:</b> Smart Autonomous Floating Waste Collector</p>
+    <p><b>Controller:</b> ESP32</p>
+    <p><b>Monitoring:</b> Blynk and Cloudflare Worker</p>
+  </div>
+  <div class="info">
+    <h3>Account Security</h3>
+    <p>Secure owner authentication and account management need to be configured before private deployment.</p>
+    <span class="tag">Setup required</span>
+  </div>
+</section>
+
 </div>
-
-<footer>
-  AquaCycle | Smart Autonomous Floating Waste Collector<br>
-  Owner Monitoring Portal
-</footer>
+<footer>AquaCycle | Smart Autonomous Floating Waste Collector</footer>
+</div>
 </div>
 
 <script>
-// TEMPORARY DEMO LOGIN ONLY.
-// This is NOT secure authentication.
-// Never put a real password in this public HTML file.
-function login() {
-  const user = document.getElementById("username").value.trim();
-  const pass = document.getElementById("password").value;
-
-  if (user && pass) {
-    sessionStorage.setItem("aquacycleDemo", "yes");
-    openDashboard();
-  } else {
-    document.getElementById("error").textContent =
-      "Please enter a username and password.";
+// Temporary demo screen only; not secure authentication.
+function login(){
+  const u=document.getElementById("username").value.trim();
+  const p=document.getElementById("password").value;
+  if(!u || !p){
+    document.getElementById("loginError").textContent="Enter username and password.";
+    return;
   }
+  sessionStorage.setItem("aquacycleDemo","yes");
+  openApp();
 }
-
-function openDashboard() {
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("app").style.display = "block";
+function openApp(){
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("app").style.display="block";
   loadData();
 }
-
-function logout() {
+function logout(){
   sessionStorage.removeItem("aquacycleDemo");
   location.reload();
 }
-
-function showSection(id, button) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+}
+function showPage(id,button){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   button.classList.add("active");
+  const names={
+    home:"Home",monitoring:"Monitoring",weather:"Weather",
+    alerts:"Alerts",health:"Device Health",boat:"Boat Management",
+    manual:"User Manual",settings:"Settings"
+  };
+  document.getElementById("pageTitle").textContent=names[id];
+  if(window.innerWidth<=800) document.getElementById("sidebar").classList.remove("open");
 }
 
-// Your existing Cloudflare Worker endpoint
-const API_URL =
-  "https://spring-water-8ceb.milanjoseph1411.workers.dev";
+const API_URL="https://spring-water-8ceb.milanjoseph1411.workers.dev";
 
-async function loadData() {
-  try {
-    const response = await fetch(API_URL + "?t=" + Date.now(), {
-      cache: "no-store"
+async function loadData(){
+  try{
+    const response=await fetch(API_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok) throw new Error("Service unavailable");
+    const d=await response.json();
+
+    const water=d.water ?? "--";
+    const bin=d.bin ?? "--";
+    const status=d.status ?? "UNKNOWN";
+
+    ["homeWater","monitorWater"].forEach(id=>{
+      document.getElementById(id).textContent=water;
+    });
+    ["homeBin","monitorBin"].forEach(id=>{
+      document.getElementById(id).textContent=bin;
+    });
+    ["homeStatus","monitorStatus"].forEach(id=>{
+      document.getElementById(id).textContent=status;
     });
 
-    if (!response.ok) throw new Error("Server response error");
+    document.getElementById("binAlert").textContent=
+      status==="BIN FULL" ? "Warning: Bin is FULL. Collection is required."
+      : status==="BIN NORMAL" ? "Bin is NORMAL."
+      : "Bin status is unavailable.";
 
-    const data = await response.json();
-
-    document.getElementById("water").textContent =
-      data.water ?? "--";
-
-    document.getElementById("bin").textContent =
-      data.bin ?? "--";
-
-    document.getElementById("binStatus").textContent =
-      data.status ?? "UNKNOWN";
-
-    const online = data.online === true;
-
-    document.getElementById("deviceStatus").textContent =
-      online ? "ONLINE" : "OFFLINE";
-
-    document.getElementById("connection").textContent =
-      online ? "● Connected" : "● Offline";
-
-    document.getElementById("connectionMessage").textContent =
-      online ? "Monitoring service is responding." :
-      "Unable to obtain a valid online reading.";
-
-    document.getElementById("alertMessage").textContent =
-      data.status === "BIN FULL"
-        ? "⚠️ Bin is FULL. Please arrange waste collection."
-        : data.status === "BIN NORMAL"
-        ? "✓ Bin is NORMAL."
-        : "Bin status is currently unavailable.";
-
-    document.getElementById("updated").textContent =
+    document.getElementById("lastUpdated").textContent=
       new Date().toLocaleString();
 
-  } catch (error) {
-    document.getElementById("connection").textContent = "● Offline";
-    document.getElementById("deviceStatus").textContent = "OFFLINE";
-    document.getElementById("connectionMessage").textContent =
-      "Cannot connect to the monitoring service.";
+    document.getElementById("cloudStatus").textContent="RESPONDING";
+
+    // Do not treat a successful Cloudflare response as proof
+    // that the ESP32 is powered on. Heartbeat is not configured yet.
+    ["homeDevice","healthDevice"].forEach(id=>{
+      document.getElementById(id).textContent="NOT VERIFIED";
+    });
+    document.getElementById("deviceAlert").textContent=
+      "Cloud service responded, but actual ESP32 power and Wi-Fi status require heartbeat monitoring.";
+
+  }catch(error){
+    document.getElementById("cloudStatus").textContent="OFFLINE";
+    document.getElementById("deviceAlert").textContent=
+      "The website cannot reach the Cloudflare monitoring service.";
   }
 }
+setInterval(()=>{
+  if(document.getElementById("app").style.display==="block") loadData();
+},3000);
 
-// Refresh every 3 seconds when dashboard is open
-setInterval(() => {
-  if (document.getElementById("app").style.display === "block") {
-    loadData();
-  }
-}, 3000);
-
-// Restore demo session for this browser tab
-if (sessionStorage.getItem("aquacycleDemo") === "yes") {
-  openDashboard();
-}
+if(sessionStorage.getItem("aquacycleDemo")==="yes") openApp();
 </script>
 </body>
-</html>
+        </html>
