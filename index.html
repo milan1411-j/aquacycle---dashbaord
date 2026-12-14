@@ -1,33 +1,207 @@
-<script>
-const API_URL =
-  "https://spring-water-8ceb.milanjoseph1411.workers.dev";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaCycle Dashboard</title>
 
-async function updateDashboard() {
-  const connection = document.getElementById("connection");
-  const water = document.getElementById("water");
-  const bin = document.getElementById("bin");
-  const status = document.getElementById("binStatus");
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("API unavailable");
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #071827;
+      color: white;
+    }
 
-    const data = await response.json();
-    if (!data.online) throw new Error("Device offline");
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
 
-    water.textContent = data.water + " cm";
-    bin.textContent = data.bin + " cm";
-    status.textContent = data.status;
-    connection.textContent = "CONNECTED";
-  } catch (error) {
-    connection.textContent = "CONNECTION ERROR";
-  }
-}
+    header {
+      text-align: center;
+      padding: 25px 10px;
+    }
 
-updateDashboard();
-setInterval(updateDashboard, 3000);
-</script>
+    header h1 {
+      color: #36dfc2;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #a9bdca;
+    }
+
+    .connection {
+      text-align: center;
+      background: #123047;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 15px 0 25px;
+      color: #36dfc2;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: #123047;
+      border: 1px solid #24516a;
+      border-radius: 16px;
+      padding: 24px 15px;
+      text-align: center;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      color: #b5cbd8;
+    }
+
+    .value {
+      font-size: 30px;
+      font-weight: bold;
+      color: #36dfc2;
+      margin: 18px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      color: #36dfc2;
+    }
+
+    .full {
+      color: #ff6262;
+    }
+
+    .footer {
+      text-align: center;
+      color: #91a9b8;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>🌊 AquaCycle</h1>
+      <p>Smart Floating Waste Collection System</p>
+    </header>
+
+    <div class="connection" id="connection">
+      Connecting to ESP32...
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h2>💧 Water Distance</h2>
+        <div class="value" id="water">-- cm</div>
+      </div>
+
+      <div class="card">
+        <h2>🗑️ Bin Distance</h2>
+        <div class="value" id="bin">-- cm</div>
+      </div>
+
+      <div class="card">
+        <h2>Waste Bin Status</h2>
+        <div class="value status" id="binStatus">Loading...</div>
+      </div>
+
+      <div class="card">
+        <h2>Device Connection</h2>
+        <div class="value status" id="device">Checking...</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      AquaCycle Project | Live Sensor Monitoring
+      <p id="lastUpdate">Waiting for data...</p>
+    </div>
+
+  </div>
+
+  <script>
+    const API_URL =
+      "https://spring-water-8ceb.milanjoseph1411.workers.dev";
+
+    async function updateDashboard() {
+      const connection = document.getElementById("connection");
+      const water = document.getElementById("water");
+      const bin = document.getElementById("bin");
+      const status = document.getElementById("binStatus");
+      const device = document.getElementById("device");
+      const lastUpdate = document.getElementById("lastUpdate");
+
+      try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error("Server unavailable");
+        }
+
+        const data = await response.json();
+
+        if (!data.online) {
+          throw new Error("Device offline");
+        }
+
+        water.textContent = data.water + " cm";
+        bin.textContent = data.bin + " cm";
+        status.textContent = data.status;
+        device.textContent = "ONLINE";
+
+        const isFull = String(data.status)
+          .toUpperCase().includes("FULL");
+
+        status.className = isFull
+          ? "value full"
+          : "value status";
+
+        connection.textContent = "● SYSTEM CONNECTED";
+        connection.style.color = "#36dfc2";
+
+        lastUpdate.textContent =
+          "Last updated: " + new Date().toLocaleTimeString();
+
+      } catch (error) {
+        connection.textContent = "● CONNECTION ERROR";
+        connection.style.color = "#ff6262";
+        device.textContent = "OFFLINE";
+        device.className = "value full";
+      }
+    }
+
+    updateDashboard();
+    setInterval(updateDashboard, 3000);
+  </script>
+
 </body>
 </html>
-
-
