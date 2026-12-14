@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaCycle Control Center</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #edf4f5;
+  color: #17343c;
+}
+header {
+  background: #102a35;
+  color: white;
+  padding: 24px 20px;
+}
+header h1 { margin: 0; font-size: 25px; }
+header p { color: #9bc9c9; margin-bottom: 0; }
+main { max-width: 850px; margin: auto; padding: 20px; }
+.section-title { margin: 10px 0 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #17343c12;
+}
+.card p { color: #668087; font-size: 13px; }
+.value { font-size: 30px; font-weight: bold; margin: 10px 0; }
+.status {
+  display: inline-block;
+  background: #d8f7e7;
+  color: #087443;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+footer { text-align: center; padding: 25px; color: #668087; }
+@media(max-width: 500px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌊 AquaCycle</h1>
+  <p>SMART FLOATING WASTE COLLECTOR</p>
+</header>
+<main>
+  <h2 class="section-title">Live Monitoring</h2>
+  <div class="grid">
+    <div class="card">
+      <p>💧 WATER DISTANCE</p>
+      <div class="value" id="water">-- cm</div>
+      <small>Ultrasonic water sensor</small>
+    </div>
+    <div class="card">
+      <p>🗑️ BIN DISTANCE</p>
+      <div class="value" id="bin">-- cm</div>
+      <small>Waste-bin sensor</small>
+    </div>
+    <div class="card">
+      <p>WASTE BIN STATUS</p>
+      <div class="status" id="binStatus">WAITING</div>
+    </div>
+    <div class="card">
+      <p>DEVICE CONNECTION</p>
+      <div class="status" id="connection">NOT CONNECTED</div>
+    </div>
+  </div>
+</main>
+<footer>AquaCycle © 2026 | Control Center</footer>
+</body>
+</html>
